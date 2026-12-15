@@ -1,0 +1,4 @@
+# Heavy ML dependencies installed in the ML Worker container (Python 3.11)
+# and optionally in local environments with compatible C++/PyTorch wheels.
+faster-whisper>=1.1.0
+sentence-transformers>=3.3.0

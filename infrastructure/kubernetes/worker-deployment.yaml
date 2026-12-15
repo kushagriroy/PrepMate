@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-worker
+  namespace: interview-copilot
+  labels:
+    app: ml-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ml-worker
+  template:
+    metadata:
+      labels:
+        app: ml-worker
+    spec:
+      containers:
+        - name: ml-worker
+          image: <ACR_NAME>.azurecr.io/interview-ml-worker:latest
+          envFrom:
+            - configMapRef:
+                name: interview-copilot-config
+            - secretRef:
+                name: interview-copilot-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1536Mi"
+            limits:
+              cpu: "2000m"
+              memory: "3Gi"
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import app.workers.ml_worker; print('alive')"]
+            initialDelaySeconds: 20
+            periodSeconds: 30
